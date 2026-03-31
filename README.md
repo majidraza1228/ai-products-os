@@ -1,4 +1,4 @@
-# 🧠 AI Product Management OS
+# AI Product Management OS
 
 > A complete, forkable framework for Product Managers who want to embed AI into every layer of how they discover, strategize, execute, and learn.
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 🤔 What Is an AI Product Management OS?
+##  What Is an AI Product Management OS?
 
 An AI Product OS is not a single tool — it's a **framework for running a product organization** where AI is embedded into how decisions are made, products are designed, and feedback is processed.
 
