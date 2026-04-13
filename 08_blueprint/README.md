@@ -1,21 +1,31 @@
 # AI Product OS — Blueprint
 
-> Drop this `product-os/` folder into any project to add a full PM management layer that AI agents can read and use.
+> This folder is the one-time bootstrap kit. Copy `product-os/` into a project once, fill it in, and never touch this hub again.
+> Templates and frameworks always live in `~/ai-products-os/`. Projects only hold filled-in files.
 
-## What This Is
+## The Model (Option 4 — Clean Hub)
 
-This is a **portable PM operating system** — a set of markdown templates that gives your project structured product management alongside the code. Instead of managing product work in a separate tool, the PM layer lives in the repo, right next to your CLAUDE.md and AGENTS.md.
+```
+~/ai-products-os/08_blueprint/product-os/   ← source (never edit per-project)
+        ↓  cp -r  (once)
+~/your-project/product-os/                  ← destination (fill this in)
+```
 
-## How to Use
+The hub (`~/ai-products-os/`) is read-only from a project's perspective. AI agents look up templates there. Projects never duplicate template structure — they only store their own filled-in content.
 
-### 1. Copy `product-os/` into your project root
+## Setup (3 steps)
+
+### 1. Copy into your project
+
+```bash
+cp -r ~/ai-products-os/08_blueprint/product-os/ ~/your-project/product-os/
+```
 
 ```
 your-project/
-├── .claude/
-├── .codex/skills/
-├── product-os/           ← drop this in
+├── product-os/           ← filled-in PM layer for this project
 │   ├── PRODUCT-CONTEXT.md
+│   ├── ai-team.md
 │   ├── prd/
 │   ├── strategy/
 │   ├── sprints/
@@ -24,61 +34,46 @@ your-project/
 │   ├── decisions/
 │   └── retros/
 ├── CLAUDE.md
-├── AGENTS.md
-├── app/
-├── tests/
 └── ...
 ```
 
-### 2. Fill in `PRODUCT-CONTEXT.md`
+### 2. Fill in `PRODUCT-CONTEXT.md` first
 
-This is the master context file. Every AI agent reads this first to understand what the product is, who it's for, and what phase you're in. Think of it as the CLAUDE.md for your product layer.
+This is the master brief every agent reads before doing anything. Fill it in completely — product identity, phase, OKRs, team, constraints.
 
-### 3. Add product context to your project's CLAUDE.md
-
-Append this to your existing CLAUDE.md:
+### 3. Add this block to your project's `CLAUDE.md`
 
 ```markdown
-## Product Context
+## Product Layer
 
-This project is managed using AI Product OS. Product management context lives in `product-os/`.
+This project uses AI Product OS. Templates live at `~/ai-products-os/`.
+Filled-in product files live in `product-os/` in this repo.
 
-- Product overview: `product-os/PRODUCT-CONTEXT.md`
-- Current sprint: `product-os/sprints/current.md`
-- Active PRDs: `product-os/prd/`
-- Key metrics: `product-os/metrics/dashboard.md`
-- Decision log: `product-os/decisions/log.md`
+- Product brief:     product-os/PRODUCT-CONTEXT.md   ← read this first
+- AI team roles:     product-os/ai-team.md
+- Active PRDs:       product-os/prd/
+- Current sprint:    product-os/sprints/current.md
+- Metrics:           product-os/metrics/dashboard.md
+- Decisions:         product-os/decisions/log.md
 
-When making product decisions, consult these documents before proceeding.
+Templates (do not edit): ~/ai-products-os/
 ```
 
-### 4. Start using the templates
-
-Pick the templates relevant to your current phase:
-
-| Your Phase | Start With |
-|---|---|
-| Discovery | `product-os/PRODUCT-CONTEXT.md` → `product-os/strategy/competitive-analysis.md` |
-| Strategy | `product-os/strategy/okrs.md` → `product-os/strategy/vision.md` |
-| Build | `product-os/prd/` → `product-os/sprints/current.md` |
-| Launch | `product-os/launches/checklist.md` |
-| Growth | `product-os/metrics/dashboard.md` → `product-os/retros/` |
-
-## What's Inside
+## What's in `product-os/`
 
 ```
 product-os/
-├── PRODUCT-CONTEXT.md           ← Master product context (fill this first)
+├── PRODUCT-CONTEXT.md           ← Master brief (fill this first)
 ├── ai-team.md                   ← AI agent roles & activation prompts
 ├── prd/
-│   └── TEMPLATE.md              ← PRD template for new features
+│   └── TEMPLATE.md              ← PRD template (copy per feature, don't edit)
 ├── strategy/
-│   ├── okrs.md                  ← Quarterly OKR planning
+│   ├── okrs.md                  ← Quarterly OKRs
 │   ├── vision.md                ← Product vision canvas
 │   └── competitive-analysis.md  ← Competitor tracking
 ├── sprints/
-│   ├── TEMPLATE.md              ← Cycle planning template
-│   └── current.md               ← Active sprint (update each cycle)
+│   ├── TEMPLATE.md              ← Cycle template (copy per sprint)
+│   └── current.md               ← Active sprint
 ├── launches/
 │   └── checklist.md             ← Launch lifecycle checklist
 ├── metrics/
@@ -86,16 +81,26 @@ product-os/
 │   └── dashboard.md             ← Weekly metrics snapshot
 ├── decisions/
 │   ├── log.md                   ← Decision log
-│   └── weekly-review.md         ← Weekly PM review cadence
+│   └── weekly-review.md         ← Weekly PM review
 └── retros/
-    ├── TEMPLATE.md              ← Retrospective template
+    ├── TEMPLATE.md              ← Retro template (copy per cycle)
     └── cycle-XX.md              ← One per completed cycle
 ```
 
+## Start by Phase
+
+| Phase | Start With |
+|---|---|
+| Discovery | `PRODUCT-CONTEXT.md` → `strategy/competitive-analysis.md` |
+| Strategy | `strategy/okrs.md` → `strategy/vision.md` |
+| Build | `prd/` → `sprints/current.md` |
+| Launch | `launches/checklist.md` |
+| Growth | `metrics/dashboard.md` → `retros/` |
+
 ## Design Principles
 
-1. **Lives in the repo** — Product context is version-controlled alongside code
-2. **AI-readable** — Every file is structured so AI agents can parse and use it
-3. **Human-orchestrated** — You set direction, AI agents do the heavy lifting
-4. **Composable** — Use only the pieces you need for your current phase
-5. **Portable** — Works with any project, any tech stack, any AI tool
+1. **Hub stays clean** — templates never get project-specific content
+2. **Projects stay lean** — only filled-in files, no duplicate template structure
+3. **AI-readable** — every file is structured for agent parsing
+4. **Human-orchestrated** — you set direction, agents do the work
+5. **Portable** — works with any project, stack, or AI tool
