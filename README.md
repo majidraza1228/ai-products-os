@@ -49,14 +49,16 @@ Insights & actions generated
 ```
 ai-product-management-os/
 │
-├── 00_foundations/          ← Core concepts, principles, glossary
-├── 01_discovery/            ← User research, JTBD, AI interview prompts
-├── 02_strategy/             ← Vision canvas, roadmaps, prioritization
+├── CLAUDE.md                ← AI agent context file (Team OS style)
+├── 00_foundations/          ← Core concepts, principles, glossary, responsible AI
+├── 01_discovery/            ← User research, interview prompts, competitive analysis
+├── 02_strategy/             ← Vision canvas, OKRs, prioritization (RICE, ICE, Kano)
 │   └── prioritization-frameworks/
-├── 03_execution/            ← PRDs, user stories, sprint planning
-├── 04_data_and_feedback/    ← Metrics, continuous learning loop
-├── 05_decision_making/      ← AI-assisted decision frameworks
+├── 03_execution/            ← PRDs, sprint planning, launch checklist
+├── 04_data_and_feedback/    ← Metrics framework, retrospectives
+├── 05_decision_making/      ← Decision log, stakeholder alignment, weekly review
 ├── 06_ai_prompts_library/   ← Ready-to-use prompts for Claude, ChatGPT, Gemini
+├── 07_ai_team/              ← AI agent role definitions — your virtual PM team
 └── examples/                ← Real-world adoption: Spotify, Amazon, Netflix
 ```
 
@@ -70,13 +72,21 @@ ai-product-management-os/
 - Read [`00_foundations/what-is-ai-product-os.md`](00_foundations/what-is-ai-product-os.md)
 - Review [`00_foundations/principles.md`](00_foundations/principles.md)
 
-**3. Pick your current challenge and jump in:**
+**3. Set up your AI team:**
+- Define your AI agents → [`07_ai_team/ai-team-roster.md`](07_ai_team/ai-team-roster.md)
+- Configure agent context → [`CLAUDE.md`](CLAUDE.md)
+
+**4. Pick your current challenge and jump in:**
 - Doing user research? → [`01_discovery/`](01_discovery/)
-- Building a roadmap? → [`02_strategy/`](02_strategy/)
+- Scoping competitors? → [`01_discovery/competitive-analysis.md`](01_discovery/competitive-analysis.md)
+- Setting OKRs? → [`02_strategy/okrs.md`](02_strategy/okrs.md)
+- Planning a sprint? → [`03_execution/sprint-planning.md`](03_execution/sprint-planning.md)
 - Writing a PRD? → [`03_execution/PRD-template.md`](03_execution/PRD-template.md)
+- Launching a feature? → [`03_execution/launch-checklist.md`](03_execution/launch-checklist.md)
+- Running your weekly review? → [`05_decision_making/weekly-review.md`](05_decision_making/weekly-review.md)
 - Need AI prompts? → [`06_ai_prompts_library/`](06_ai_prompts_library/)
 
-**4. Adapt to your product** — every template is designed to be copy-paste ready and customizable.
+**5. Adapt to your product** — every template is designed to be copy-paste ready and customizable.
 
 ---
 
@@ -113,6 +123,24 @@ PMs, designers, and engineers work *with* AI. AI handles scale and speed. Humans
 
 ---
 
+## 🤖 Solo PM + AI Team Model
+
+This OS is designed for a **solo PM or founder** who runs a full product team through AI agents. Instead of hiring for each function, you define AI agents with clear roles, mandates, and prompts.
+
+| Agent Role | What It Does | Key Template |
+|---|---|---|
+| Research Lead | Synthesizes user data into insights | `01_discovery/user-research-template.md` |
+| Strategy Advisor | Challenges assumptions, pressure-tests bets | `02_strategy/okrs.md` |
+| Data Analyst | Analyzes metrics, evaluates experiments | `04_data_and_feedback/metrics-framework.md` |
+| PRD Writer | Drafts specs, user stories, acceptance criteria | `03_execution/PRD-template.md` |
+| Competitive Intel | Monitors competitors, surfaces opportunities | `01_discovery/competitive-analysis.md` |
+| Comms Writer | Drafts updates, announcements, stakeholder briefs | `05_decision_making/weekly-review.md` |
+| QA Thinker | Finds edge cases, stress-tests specs | `03_execution/launch-checklist.md` |
+
+See the full roster with activation prompts → [`07_ai_team/ai-team-roster.md`](07_ai_team/ai-team-roster.md)
+
+---
+
 ## 🤝 Contributing
 
 This is a community-built resource. PRs are welcome! Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting.
@@ -134,3 +162,5 @@ You're free to share and adapt this material for any purpose, even commercially,
 ---
 
 *Built for PMs who believe the future of product management is human + AI, not human vs. AI.*
+
+*Inspired by [Hannah Stulberg's Team OS concept](https://github.com/in-the-weeds-hannah-stulberg/team-os-example-repo) — a shared knowledge base that makes your entire team context-rich and autonomous with AI.*
