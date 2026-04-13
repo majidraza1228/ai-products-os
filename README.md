@@ -59,7 +59,8 @@ ai-product-management-os/
 ├── 05_decision_making/      ← Decision log, stakeholder alignment, weekly review
 ├── 06_ai_prompts_library/   ← Ready-to-use prompts for Claude, ChatGPT, Gemini
 ├── 07_ai_team/              ← AI agent role definitions — your virtual PM team
-└── examples/                ← Real-world adoption: Spotify, Amazon, Netflix
+├── 08_blueprint/            ← Portable PM layer to drop into any project
+└── examples/                ← Real-world adoption + filled blueprint examples
 ```
 
 ---

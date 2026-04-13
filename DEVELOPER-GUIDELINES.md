@@ -72,7 +72,7 @@ product-os/
 
 ```bash
 # From the ai-products-os repo
-cp -r blueprint/product-os/ /path/to/your-project/product-os/
+cp -r 08_blueprint/product-os/ /path/to/your-project/product-os/
 ```
 
 ### Step 2: Fill in PRODUCT-CONTEXT.md
@@ -203,15 +203,15 @@ With the product-os layer, AI agents will:
 
 ## Updating the Blueprint
 
-The master blueprint lives in the `ai-products-os` repo under `blueprint/product-os/`. When templates improve, update them there first, then propagate to active projects.
+The master blueprint lives in the `ai-products-os` repo under `08_blueprint/product-os/`. When templates improve, update them there first, then propagate to active projects.
 
 To update an existing project:
 ```bash
 # Compare your project's templates with the latest blueprint
-diff -r your-project/product-os/ ai-products-os/blueprint/product-os/
+diff -r your-project/product-os/ ai-products-os/08_blueprint/product-os/
 
 # Pull in specific updated templates
-cp ai-products-os/blueprint/product-os/sprints/TEMPLATE.md your-project/product-os/sprints/TEMPLATE.md
+cp ai-products-os/08_blueprint/product-os/sprints/TEMPLATE.md your-project/product-os/sprints/TEMPLATE.md
 ```
 
 ---

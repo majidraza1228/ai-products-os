@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Product OS — Hub + Spoke Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 40px 20px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle { color: #94a3b8; font-size: 18px; margin-bottom: 40px; }
+  h2 {
+    font-size: 24px;
+    margin: 40px 0 20px;
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+  }
+
+  .architecture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 0;
+  }
+
+  .hub {
+    background: linear-gradient(135deg, #1e3a8a, #312e81);
+    border: 2px solid #60a5fa;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(96, 165, 250, 0.3);
+    position: relative;
+  }
+  .hub-label {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: #60a5fa;
+    color: #0f172a;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .hub h3 { font-size: 22px; margin-bottom: 8px; }
+  .hub .path { font-family: monospace; color: #93c5fd; font-size: 14px; margin-bottom: 16px; }
+
+  .folder-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    text-align: left;
+  }
+  .folder {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+  .folder.highlight {
+    background: rgba(167, 139, 250, 0.25);
+    border-color: #a78bfa;
+    color: #ddd6fe;
+    font-weight: 600;
+  }
+  .folder.highlight::after {
+    content: " ★";
+    color: #fbbf24;
+  }
+
+  .arrow-down {
+    font-size: 32px;
+    color: #60a5fa;
+    margin: 20px 0;
+  }
+
+  .spokes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+  .spoke {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .spoke-label {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: #64748b;
+    color: #0f172a;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .spoke h4 { font-size: 16px; margin-bottom: 8px; }
+  .spoke .project-name { font-family: monospace; color: #cbd5e1; font-size: 13px; margin-bottom: 12px; }
+  .spoke ul { list-style: none; font-size: 13px; font-family: monospace; }
+  .spoke li { padding: 4px 0; color: #94a3b8; }
+  .spoke li.po { color: #ddd6fe; font-weight: 600; }
+  .spoke li.po::before { content: "📦 "; }
+
+  .flow {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 30px 0;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .step {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+  }
+  .step-num {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    color: #0f172a;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .step h5 { margin-bottom: 6px; font-size: 14px; color: #e2e8f0; }
+  .step p { font-size: 12px; color: #94a3b8; }
+  .step code {
+    background: #020617;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #fbbf24;
+  }
+
+  .legend {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .legend-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .legend-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .legend-icon.hub-i { background: linear-gradient(135deg, #1e3a8a, #312e81); border: 1px solid #60a5fa; }
+  .legend-icon.spoke-i { background: #1e293b; border: 1px solid #475569; }
+  .legend-icon.po-i { background: rgba(167, 139, 250, 0.25); border: 1px solid #a78bfa; }
+  .legend-icon.work-i { background: rgba(251, 191, 36, 0.15); border: 1px solid #fbbf24; }
+  .legend-text h6 { font-size: 13px; margin-bottom: 2px; color: #e2e8f0; }
+  .legend-text p { font-size: 12px; color: #94a3b8; }
+
+  @media (max-width: 768px) {
+    .spokes { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .legend-grid { grid-template-columns: 1fr; }
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #64748b;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>AI Product OS</h1>
+  <p class="subtitle">Hub + Spoke Architecture — One master framework, many project installations</p>
+
+  <div class="architecture">
+    <div class="hub">
+      <div class="hub-label">THE HUB</div>
+      <h3>ai-products-os</h3>
+      <div class="path">/Users/syedraza/ai-products-os</div>
+      <p style="color: #cbd5e1; margin-bottom: 16px;">Master framework · Blueprint source · Developer guidelines</p>
+      <div class="folder-list">
+        <div class="folder">00_foundations/</div>
+        <div class="folder">01_discovery/</div>
+        <div class="folder">02_strategy/</div>
+        <div class="folder">03_execution/</div>
+        <div class="folder">04_data_and_feedback/</div>
+        <div class="folder">05_decision_making/</div>
+        <div class="folder">06_ai_prompts_library/</div>
+        <div class="folder">07_ai_team/</div>
+        <div class="folder highlight">08_blueprint/</div>
+        <div class="folder">examples/</div>
+        <div class="folder">DEVELOPER-GUIDELINES.md</div>
+        <div class="folder">CLAUDE.md</div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓  copy 08_blueprint/product-os/  ↓</div>
+
+    <div class="spokes">
+      <div class="spoke">
+        <div class="spoke-label">SPOKE 1</div>
+        <h4>multiagent-dataanalysis</h4>
+        <div class="project-name">FastAPI · Gradio · pandas · MLflow</div>
+        <ul>
+          <li>CLAUDE.md</li>
+          <li>AGENTS.md</li>
+          <li>.codex/skills/</li>
+          <li>.agent_memory/</li>
+          <li class="po">product-os/</li>
+          <li>app/, tests/</li>
+        </ul>
+      </div>
+      <div class="spoke">
+        <div class="spoke-label">SPOKE 2</div>
+        <h4>Next Project</h4>
+        <div class="project-name">Any new agentic build</div>
+        <ul>
+          <li>CLAUDE.md</li>
+          <li>AGENTS.md</li>
+          <li>.codex/skills/</li>
+          <li class="po">product-os/</li>
+          <li>src/, tests/</li>
+        </ul>
+      </div>
+      <div class="spoke">
+        <div class="spoke-label">SPOKE 3</div>
+        <h4>Another Project</h4>
+        <div class="project-name">Scales infinitely</div>
+        <ul>
+          <li>CLAUDE.md</li>
+          <li>AGENTS.md</li>
+          <li>.codex/skills/</li>
+          <li class="po">product-os/</li>
+          <li>lib/, tests/</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>📋 Adoption Flow for Any New Project</h2>
+  <div class="flow">
+    <p style="color: #94a3b8;">Every new agentic project goes through these 4 steps. Takes 30–60 minutes total.</p>
+    <div class="flow-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h5>Copy Blueprint</h5>
+        <p>Copy <code>08_blueprint/product-os/</code> into your project root</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h5>Fill Product Context</h5>
+        <p>Complete <code>product-os/PRODUCT-CONTEXT.md</code> — the single source of truth for AI agents</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h5>Link to CLAUDE.md</h5>
+        <p>Add product-os reference block to project's <code>CLAUDE.md</code> so agents read both layers</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h5>Run First Cycle</h5>
+        <p>Set OKRs → Plan sprint → Write PRDs → Weekly review → Retro</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>🧩 Two Layers Feeding Every AI Agent</h2>
+  <div class="flow">
+    <p style="color: #cbd5e1; margin-bottom: 16px;">When Claude or Codex works on a project, it reads <strong>both layers</strong>:</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px;">
+        <h5 style="color: #fbbf24; margin-bottom: 8px;">⚙️ Code Layer (how to build)</h5>
+        <ul style="list-style: none; font-size: 13px; font-family: monospace;">
+          <li style="padding: 4px 0; color: #94a3b8;">CLAUDE.md — code context</li>
+          <li style="padding: 4px 0; color: #94a3b8;">AGENTS.md — agent routing</li>
+          <li style="padding: 4px 0; color: #94a3b8;">.codex/skills/ — playbooks</li>
+          <li style="padding: 4px 0; color: #94a3b8;">.agent_memory/ — state</li>
+        </ul>
+      </div>
+      <div style="background: #0f172a; border: 1px solid #a78bfa; border-radius: 10px; padding: 16px;">
+        <h5 style="color: #a78bfa; margin-bottom: 8px;">🎯 Product Layer (what to build & why)</h5>
+        <ul style="list-style: none; font-size: 13px; font-family: monospace;">
+          <li style="padding: 4px 0; color: #ddd6fe;">PRODUCT-CONTEXT.md — product brief</li>
+          <li style="padding: 4px 0; color: #ddd6fe;">ai-team.md — PM agent roles</li>
+          <li style="padding: 4px 0; color: #ddd6fe;">prd/ — feature specs</li>
+          <li style="padding: 4px 0; color: #ddd6fe;">sprints/, metrics/, decisions/</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top: 16px; color: #94a3b8; font-size: 14px;">
+      💡 Together, these give AI agents <strong>complete context</strong> — technical AND product. That's what makes agentic development deliver real product outcomes, not just working code.
+    </p>
+  </div>
+
+  <h2>🔑 Legend</h2>
+  <div class="legend">
+    <div class="legend-grid">
+      <div class="legend-item">
+        <div class="legend-icon hub-i">🏛️</div>
+        <div class="legend-text">
+          <h6>The Hub</h6>
+          <p>Master framework. You maintain it. Templates live here.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon spoke-i">🧩</div>
+        <div class="legend-text">
+          <h6>A Spoke (Project)</h6>
+          <p>Individual project. Has code + filled-in product-os/.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon po-i">📦</div>
+        <div class="legend-text">
+          <h6>08_blueprint/product-os/</h6>
+          <p>Portable PM layer. Copied into every project.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon work-i">⚡</div>
+        <div class="legend-text">
+          <h6>Workflow</h6>
+          <p>Hub produces, spokes consume. Update hub → propagate to projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer">
+    Updated structure · 08_blueprint/ is the portable PM layer for any project · See <code>DEVELOPER-GUIDELINES.md</code> for adoption rules
+  </p>
+</div>
+</body>
+</html>
