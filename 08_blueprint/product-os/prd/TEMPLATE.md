@@ -1,186 +1,59 @@
-# PRD Template — Feature Specification
+# PRD: [Feature name]
 
-Use this template for every feature. Fill it in. Don't skip sections.
+> Copy this file to `prd/[feature-name].md` for each feature. Keep it to about two pages. Write it after you've tested the idea with users.
 
----
-
-## Header
-
-**Feature Name:** [FILL IN]
-
-**Feature ID/Ticket:** [FILL IN]
-
-**Owner (PM):** [FILL IN]
-
-**Engineer Lead:** [FILL IN]
-
-**QA Lead:** [FILL IN]
-
-**Start Date:** [FILL IN]
-
-**Target Ship Date:** [FILL IN]
-
-**Priority Level:** [FILL IN — P0/P1/P2/P3]
-
-**OKR Alignment:** See `../strategy/okrs.md` — [FILL IN which OKR this feature addresses]
+**Owner:** [FILL IN]
+**Status:** [FILL IN: Draft / Approved / Building / Live]
+**Target date:** [FILL IN]
 
 ---
 
-## Problem Statement
+## Problem
 
-**What user problem does this solve?**
-[FILL IN — describe the user's pain, the frequency, the cost of not solving it. Reference user research if available.]
+**Who has it, and what goes wrong today?** [FILL IN]
 
-**Why now?**
-[FILL IN — what's changed? Competitive pressure? User feedback spike? Tech debt? Market timing?]
-
-**How did we validate this is real?**
-[FILL IN — quote from user interview, support ticket volume, cohort analysis, etc.]
+**What did testing show?** [FILL IN: prototype result or other evidence]
 
 ---
 
-## Proposed Solution
+## Success
 
-**What we're building:**
-[FILL IN — describe the feature in user-facing terms, not technical terms. What does the user see/do?]
+| Main metric | Today | Target | By when |
+|---|---|---|---|
+| [FILL IN] | | | |
 
-**How it works (flow):**
-[FILL IN — step-by-step. Include wireframe link or ASCII diagram if helpful.]
-
-**Why this approach over alternatives:**
-[FILL IN — why not [alternative]? What are the trade-offs?]
-
-**Design doc link:** [FILL IN if available]
+**Must not get worse:** [FILL IN: for example, page speed or support requests]
 
 ---
 
-## User Stories & Acceptance Criteria
+## What we're building
 
-Format each story as:
+**In short:** [FILL IN: what the user will see and do]
 
-**Story 1: [User type] wants [capability] so that [benefit]**
+| # | As a [user], I want to... so that... | Priority | Done when (something you can test) |
+|---|---|---|---|
+| 1 | [FILL IN] | Must | |
+| 2 | [FILL IN] | Must | |
+| 3 | [FILL IN] | Could | |
 
-Acceptance Criteria:
-- [ ] [Specific, testable criterion]
-- [ ] [Specific, testable criterion]
-- [ ] [Specific, testable criterion]
-
----
-
-**Story 2: [User type] wants [capability] so that [benefit]**
-
-Acceptance Criteria:
-- [ ] [Specific, testable criterion]
-- [ ] [Specific, testable criterion]
-- [ ] [Specific, testable criterion]
+**Out of scope for this version:** [FILL IN]
 
 ---
 
-[Add more stories as needed]
+## What could go wrong
+
+| Situation | What the user should see |
+|---|---|
+| Nothing to show yet | [FILL IN] |
+| Bad or missing input | [FILL IN] |
+| Something fails | [FILL IN] |
+
+**Personal data used:** [FILL IN, or "none"]
+
+**If users see AI output:** [FILL IN: what a good answer is, the pass mark, and what happens when it's wrong. Delete this line if it doesn't apply]
 
 ---
 
-## AI/ML Considerations
-
-**Does this feature involve AI/ML?** [FILL IN — yes/no]
-
-If yes:
-- **Model/Algorithm:** [FILL IN]
-- **Data requirements:** [FILL IN — what training data, how much, how fresh?]
-- **Accuracy/confidence threshold:** [FILL IN — what's acceptable performance?]
-- **Failure mode:** [FILL IN — what happens if model is wrong? Graceful degrade or hard fail?]
-- **Bias risks:** [FILL IN — could this discriminate? Against whom?]
-- **Monitoring plan:** [FILL IN — how will we know if model degrades in production?]
-
-See `../../00_foundations/responsible-ai.md` in parent repo for guardrails.
-
----
-
-## Edge Cases & Failure Modes
-
-**What could break this feature?**
-
-| Edge Case | Behavior | Mitigation |
-|-----------|----------|-----------|
-| [FILL IN — e.g., user with 0 credits] | [What happens?] | [How do we handle it?] |
-| [FILL IN] | [What happens?] | [How do we handle it?] |
-| [FILL IN] | [What happens?] | [How do we handle it?] |
-
-**Rollback plan:** [FILL IN — how quickly can we revert this? What data risk if we do?]
-
-**Data consistency risks:** [FILL IN — if feature writes data, what if write fails halfway?]
-
----
-
-## Success Metrics
-
-Link to `../metrics/framework.md` for your product's North Star metric.
-
-**Primary metric:** [FILL IN — what single metric proves this worked?]
-- Target: [FILL IN — expected effect size & timeframe]
-- Baseline: [FILL IN — current state before launch]
-
-**Secondary metrics:**
-- [FILL IN — adoption, engagement, retention, etc.]
-- [FILL IN]
-- [FILL IN]
-
-**Guardrail metrics (don't break these):**
-- [FILL IN — e.g., don't increase support tickets >10%, don't degrade page load time >50ms]
-
-**How we'll measure:** [FILL IN — existing analytics? New instrumentation? Segment? Amplitude?]
-
----
-
-## Open Questions
-
-**Questions for PM/Design/Eng before we start:**
+## Open questions
 
 - [ ] [FILL IN]
-- [ ] [FILL IN]
-- [ ] [FILL IN]
-
-**Dependencies & Blockers:**
-- [ ] [FILL IN — e.g., "waiting for backend API design from Eng"]
-- [ ] [FILL IN]
-
----
-
-## Technical Spec (Optional, for complex features)
-
-**API changes:** [FILL IN or link to API spec]
-
-**Database schema changes:** [FILL IN or link to migration plan]
-
-**Performance requirements:** [FILL IN — latency SLO, throughput, etc.]
-
-**Security/compliance considerations:** [FILL IN — PII handling? Encryption? Audit trail?]
-
----
-
-## Launch Checklist
-
-Before shipping:
-- [ ] All acceptance criteria met
-- [ ] QA signed off on edge cases
-- [ ] Metrics instrumentation in place
-- [ ] Rollback plan documented & tested
-- [ ] Comms copy written (see `../launches/checklist.md`)
-- [ ] Support team briefed on new feature
-- [ ] Monitor plan set up
-
-See `../launches/checklist.md` for full pre-launch, launch-day, post-launch checklist.
-
----
-
-## Sign-Off
-
-- [ ] PM approved
-- [ ] Engineering approved
-- [ ] QA approved
-- [ ] Design approved (if applicable)
-
----
-
-**Last Updated:** [FILL IN DATE]
-**Status:** [FILL IN — In Progress / Ready for Dev / In Dev / UAT / Shipped]

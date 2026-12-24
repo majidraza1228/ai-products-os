@@ -1,47 +1,32 @@
-# AI Product OS — Blueprint
+# Starter Kit
 
-> This folder is the one-time bootstrap kit. Copy `product-os/` into a project once, fill it in, and never touch this hub again.
-> Templates and frameworks always live in `~/ai-products-os/`. Projects only hold filled-in files.
+> Five short pages to copy into your product's repo. They give you and your AI agents the same picture of what you're building and why.
 
-## The Model (Option 4 — Clean Hub)
+---
 
-```
-~/ai-products-os/08_blueprint/product-os/   ← source (never edit per-project)
-        ↓  cp -r  (once)
-~/your-project/product-os/                  ← destination (fill this in)
-```
-
-The hub (`~/ai-products-os/`) is read-only from a project's perspective. AI agents look up templates there. Projects never duplicate template structure — they only store their own filled-in content.
-
-## Setup (3 steps)
-
-### 1. Copy into your project
+## Set it up
 
 ```bash
-cp -r ~/ai-products-os/08_blueprint/product-os/ ~/your-project/product-os/
+cp -r ~/ai-products-os/08_blueprint/product-os ~/your-project/product-os
 ```
 
-```
-your-project/
-├── product-os/           ← filled-in PM layer for this project
-│   ├── PRODUCT-CONTEXT.md
-│   ├── ai-team.md
-│   ├── prd/
-│   ├── strategy/
-│   ├── sprints/
-│   ├── launches/
-│   ├── metrics/
-│   ├── decisions/
-│   └── retros/
-├── CLAUDE.md
-└── ...
-```
+Fill in `PRODUCT-CONTEXT.md` first. Fill in the other pages when you reach that stage.
 
-### 2. Fill in `PRODUCT-CONTEXT.md` first
+| Page | What it's for | Stage |
+|---|---|---|
+| [`PRODUCT-CONTEXT.md`](product-os/PRODUCT-CONTEXT.md) | The brief: user, problem, goal | Find, then keep it current |
+| [`prd/TEMPLATE.md`](product-os/prd/TEMPLATE.md) | What to build, and how you'll know it works | Build (one copy per feature) |
+| [`launches/checklist.md`](product-os/launches/checklist.md) | What must be true before and after launch | Launch |
+| [`metrics/dashboard.md`](product-os/metrics/dashboard.md) | Whether it's working | Measure |
+| [`decisions/log.md`](product-os/decisions/log.md) | What you decided, and why | Every stage |
 
-This is the master brief every agent reads before doing anything. Fill it in completely — product identity, phase, OKRs, team, constraints.
+For the Test stage, use the [prototype guide](../03_execution/build/prototype.md) and record the result in the decision log. The stages come from the [builder path](../README.md#the-builder-path).
 
-### 3. Add this block to your project's `CLAUDE.md`
+---
+
+## Tell your AI agents about it
+
+Add this to your project's `CLAUDE.md` or `AGENTS.md`:
 
 ```markdown
 ## Product Layer
@@ -49,58 +34,44 @@ This is the master brief every agent reads before doing anything. Fill it in com
 This project uses AI Product OS. Templates live at `~/ai-products-os/`.
 Filled-in product files live in `product-os/` in this repo.
 
-- Product brief:     product-os/PRODUCT-CONTEXT.md   ← read this first
-- AI team roles:     product-os/ai-team.md
-- Active PRDs:       product-os/prd/
-- Current sprint:    product-os/sprints/current.md
-- Metrics:           product-os/metrics/dashboard.md
-- Decisions:         product-os/decisions/log.md
+- Product brief:  product-os/PRODUCT-CONTEXT.md   ← read this first
+- PRDs:           product-os/prd/
+- Launch:         product-os/launches/checklist.md
+- Metrics:        product-os/metrics/dashboard.md
+- Decisions:      product-os/decisions/log.md
 
 Templates (do not edit): ~/ai-products-os/
 ```
 
-## What's in `product-os/`
+---
 
-```
-product-os/
-├── PRODUCT-CONTEXT.md           ← Master brief (fill this first)
-├── ai-team.md                   ← AI agent roles & activation prompts
-├── prd/
-│   └── TEMPLATE.md              ← PRD template (copy per feature, don't edit)
-├── strategy/
-│   ├── okrs.md                  ← Quarterly OKRs
-│   ├── vision.md                ← Product vision canvas
-│   └── competitive-analysis.md  ← Competitor tracking
-├── sprints/
-│   ├── TEMPLATE.md              ← Cycle template (copy per sprint)
-│   └── current.md               ← Active sprint
-├── launches/
-│   └── checklist.md             ← Launch lifecycle checklist
-├── metrics/
-│   ├── framework.md             ← North Star → Input → Output → Guardrail
-│   └── dashboard.md             ← Weekly metrics snapshot
-├── decisions/
-│   ├── log.md                   ← Decision log
-│   └── weekly-review.md         ← Weekly PM review
-└── retros/
-    ├── TEMPLATE.md              ← Retro template (copy per cycle)
-    └── cycle-XX.md              ← One per completed cycle
-```
+## Optional extras
 
-## Start by Phase
+Add one of these only when you feel the need for it. Copy it to the same place inside your `product-os/` folder.
 
-| Phase | Start With |
+| When you need to... | Add |
 |---|---|
-| Discovery | `PRODUCT-CONTEXT.md` → `strategy/competitive-analysis.md` |
-| Strategy | `strategy/okrs.md` → `strategy/vision.md` |
-| Build | `prd/` → `sprints/current.md` |
-| Launch | `launches/checklist.md` |
-| Growth | `metrics/dashboard.md` → `retros/` |
+| Plan work in two-week cycles | [`sprints/`](extras/sprints/) |
+| Set goals for a quarter | [`strategy/okrs.md`](extras/strategy/okrs.md) |
+| Describe the long-term direction | [`strategy/vision.md`](extras/strategy/vision.md) |
+| Track competitors | [`strategy/competitive-analysis.md`](extras/strategy/competitive-analysis.md) |
+| Define more metrics in detail | [`metrics/framework.md`](extras/metrics/framework.md) |
+| Run a weekly review | [`decisions/weekly-review.md`](extras/decisions/weekly-review.md) |
+| Look back on a cycle | [`retros/`](extras/retros/) |
+| Give AI agents set roles | [`ai-team.md`](extras/ai-team.md) |
 
-## Design Principles
+For example, to add sprint planning:
 
-1. **Hub stays clean** — templates never get project-specific content
-2. **Projects stay lean** — only filled-in files, no duplicate template structure
-3. **AI-readable** — every file is structured for agent parsing
-4. **Human-orchestrated** — you set direction, agents do the work
-5. **Portable** — works with any project, stack, or AI tool
+```bash
+cp -r ~/ai-products-os/08_blueprint/extras/sprints ~/your-project/product-os/
+```
+
+The extras sometimes mention each other. If a file points to one you haven't copied, skip that part.
+
+For longer versions of the core pages, see the full [PRD template](../03_execution/PRD-template.md), [launch checklist](../03_execution/launch-checklist.md), [metrics framework](../04_data_and_feedback/metrics-framework.md) and [decision log](../05_decision_making/decision-log-template.md).
+
+---
+
+## Already using the older, longer kit?
+
+You don't need to change anything. The five core pages have the same names and locations as before, so your existing files and links keep working.

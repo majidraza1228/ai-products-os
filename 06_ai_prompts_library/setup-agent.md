@@ -41,7 +41,8 @@ STEP 1 — Check prerequisites
 STEP 2 — Copy the blueprint
 - Copy the entire folder from ~/ai-products-os/08_blueprint/product-os/ 
   into the current project at ./product-os/
-- Verify all 14+ files copied successfully
+- Verify all five pages copied: PRODUCT-CONTEXT.md, prd/TEMPLATE.md, 
+  launches/checklist.md, metrics/dashboard.md, decisions/log.md
 - Show me the file tree that was created
 
 STEP 3 — Interview me for product context
@@ -51,7 +52,7 @@ Be patient. If I say "skip" or "TBD", mark that section as TBD in the output:
 1. What is this product in one sentence?
 2. Who is the target user? (be specific — role, context, pain point)
 3. What problem does it solve?
-4. What phase are we in? (Discovery / Strategy / Build / Launch / Growth)
+4. What stage are we in? (Find / Test / Build / Launch / Measure / Decide)
 5. What does success look like? What's our North Star metric?
 6. What's the tech stack?
 7. Who's on the team? (what's human, what's AI)
@@ -72,16 +73,19 @@ Check if CLAUDE.md exists at the project root.
 
 STEP 6 — Update AGENTS.md (if it exists)
 If AGENTS.md exists, append a "## Product-Aware Agent Routing" section 
-that tells agents to read product-os/sprints/current.md and 
+that tells agents to read product-os/PRODUCT-CONTEXT.md and 
 product-os/prd/ before spawning.
 
 STEP 7 — Pick one starter action
-Based on the phase I said in Step 3, recommend ONE next action:
-- Discovery → fill product-os/strategy/competitive-analysis.md
-- Strategy → fill product-os/strategy/okrs.md
+Based on the stage I said in Step 3, recommend ONE next action:
+- Find → plan user interviews with 
+  ~/ai-products-os/01_discovery/user-research-template.md
+- Test → plan a prototype with 
+  ~/ai-products-os/03_execution/build/prototype.md
 - Build → draft a first PRD from a feature idea
 - Launch → fill product-os/launches/checklist.md
-- Growth → fill product-os/metrics/dashboard.md
+- Measure → fill product-os/metrics/dashboard.md
+- Decide → add an entry to product-os/decisions/log.md
 Offer to do this for me now if I provide the inputs.
 
 STEP 8 — Commit
@@ -117,7 +121,7 @@ infer everything from the brief and mark uncertainties as "TBD".
 PRODUCT BRIEF:
 [PRODUCT BRIEF]
 Paste your rough notes here. Can be 2 sentences or 2 pages. 
-Include: what the product is, who it's for, what phase you're in, 
+Include: what the product is, who it's for, what stage you're in, 
 tech stack, team setup, any known goals or metrics.
 [/PRODUCT BRIEF]
 
@@ -131,27 +135,20 @@ EXECUTION:
    - Add a "## Inferences" section at the bottom listing what you 
      inferred vs. what was stated (with confidence: high/medium/low)
 
-3. Fill in product-os/ai-team.md:
-   - Keep the 7 standard roles
-   - Mark which ones are active for this project (based on team info 
-     in the brief)
-   - Leave inactive ones in the file but marked "Inactive — activate 
-     when needed"
-
-4. If the brief mentions a first feature, draft 
+3. If the brief mentions a first feature, draft 
    product-os/prd/[feature-name].md from the PRD TEMPLATE.md
 
-5. Update the project's CLAUDE.md:
+4. Update the project's CLAUDE.md:
    - Append the "## Product Context" block from 
      ~/ai-products-os/DEVELOPER-GUIDELINES.md Step 3
    - Don't touch anything else
 
-6. Update AGENTS.md if it exists (append product-aware routing block)
+5. Update AGENTS.md if it exists (append product-aware routing block)
 
-7. Output:
+6. Output:
    - Summary of what you created
    - List of TBDs I need to fill in myself
-   - Suggested first action based on project phase
+   - Suggested first action based on the product's stage
    - A commit message
    - A compliance checklist status report
 ```
@@ -177,6 +174,8 @@ AGENT TEAM:
 AGENT 1 — Scaffolder (runs FIRST, solo)
 ═══════════════════════════════════════════════
 Task: Copy ~/ai-products-os/08_blueprint/product-os/ to ./product-os/
+      Copy the optional ~/ai-products-os/08_blueprint/extras/strategy/ 
+      to ./product-os/strategy/ (agents 3 and 4 need it)
       Update CLAUDE.md and AGENTS.md per 
       ~/ai-products-os/DEVELOPER-GUIDELINES.md
 Output: File tree + diffs to CLAUDE.md / AGENTS.md
@@ -201,7 +200,7 @@ Task: Draft initial strategy/vision.md and strategy/okrs.md using
       review, not final.
 Read: The brief + 
       ~/ai-products-os/02_strategy/product-vision-canvas.md + 
-      ~/ai-products-os/blueprint-or-similar OKR examples
+      ~/ai-products-os/02_strategy/okrs.md
 Output: Filled vision.md + candidate okrs.md with a note at the top: 
         "⚠️ CANDIDATE — review with human before committing"
 Files it owns: strategy/vision.md, strategy/okrs.md ONLY

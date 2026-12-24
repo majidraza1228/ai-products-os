@@ -44,7 +44,7 @@ Don't move on until the "done when" is true. If a stage gives you a bad answer, 
 git clone https://github.com/majidraza1228/ai-products-os.git ~/ai-products-os
 ```
 
-**2. Copy the project folder into your product's repo**
+**2. Copy the five-page starter kit into your product's repo**
 
 ```bash
 cp -r ~/ai-products-os/08_blueprint/product-os ~/your-project/product-os
@@ -52,7 +52,7 @@ cp -r ~/ai-products-os/08_blueprint/product-os ~/your-project/product-os
 
 **3. Fill in `product-os/PRODUCT-CONTEXT.md`.** This is the brief that you and your AI agents read first. Write `TBD` for anything you don't know yet.
 
-**4. Find your stage in the table above and start there.** Use only the templates that the stage needs.
+**4. Find your stage in the table above and start there.** Use only the pages that the stage needs. Sprint plans, OKRs and other templates are [optional extras](08_blueprint/README.md#optional-extras).
 
 For the full walkthrough, see the [developer guidelines](DEVELOPER-GUIDELINES.md). To have an AI agent do the setup, use the [setup prompts](06_ai_prompts_library/setup-agent.md).
 
@@ -86,7 +86,7 @@ ai-products-os/
 ├── 05_decision_making/      Decision log, stakeholder alignment, weekly review
 ├── 06_ai_prompts_library/   Prompts for Claude, ChatGPT, Gemini, Copilot and Codex
 ├── 07_ai_team/              AI role definitions and prompts
-├── 08_blueprint/            The folder you copy into your own project
+├── 08_blueprint/            The five-page starter kit you copy, plus optional extras
 └── examples/                A filled-in project, plus company case studies
 ```
 
