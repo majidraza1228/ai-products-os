@@ -1,167 +1,120 @@
-# AI Product Management OS
+# AI Product OS: A Blueprint for Product Builders
 
-> A complete, forkable framework for Product Managers who want to embed AI into every layer of how they discover, strategize, execute, and learn.
+> One path for taking a product from a real problem to something people use, with AI helping at every step.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ---
 
-##  What Is an AI Product Management OS?
+## Who this is for
 
-An AI Product OS is not a single tool — it's a **framework for running a product organization** where AI is embedded into how decisions are made, products are designed, and feedback is processed.
+A **product builder** owns the whole path: choosing the problem, building the product, putting it in front of users, and deciding what to do with the results. You might be a product manager who wants to build, an engineer who wants to own the product, or a founder doing both.
 
-Think of it like this:
-
-> Just as an operating system manages how everything runs on a computer, an **AI Product OS manages how a product team uses AI across everything it does**.
-
-| Traditional Product Management | AI Product Management OS |
-|---|---|
-| Static features | Dynamic, evolving features |
-| Manual decisions | AI-assisted decisions |
-| Slow iteration cycles | Continuous improvement loops |
-| One-size-fits-all | Personalized at scale |
-| Intuition-driven | Data + AI driven |
+You don't need a team. AI agents can draft, research, code and test. You set the direction, check the work and make the decisions.
 
 ---
 
-## 🗺️ How the OS Works (The Flow)
+## The builder path
 
 ```
-Users interact with product
-        ↓
-   Data is collected
-        ↓
-  AI analyzes patterns
-        ↓
-Insights & actions generated
-        ↓
- Product updates / personalizes
-        ↓
-    Cycle repeats ♻️
+1. FIND ──▶ 2. TEST ──▶ 3. BUILD ──▶ 4. LAUNCH ──▶ 5. MEASURE ──▶ 6. DECIDE
+   ▲                                                                 │
+   └──────────────── improve, change direction, or stop ◀────────────┘
 ```
 
+| Stage | Question to answer | Start here | You're done when |
+|---|---|---|---|
+| **1. Find** | Whose problem is this, and is it real? | [User research](01_discovery/user-research-template.md) | You can name the user and the problem, with evidence from real people |
+| **2. Test** | Will this idea solve it? | [Prototype guide](03_execution/build/prototype.md) | Real users have tried a prototype and you have decided to build, change or stop |
+| **3. Build** | What is the smallest version worth shipping? | [PRD template](03_execution/PRD-template.md), then the [build guide](03_execution/build/README.md) | Every must-have acceptance criterion passes |
+| **4. Launch** | Can real users reach it safely? | [Go-live guide](03_execution/build/go-live.md) | It is live, you can see errors and usage, and you can undo a bad release |
+| **5. Measure** | Did it help? | [Metrics framework](04_data_and_feedback/metrics-framework.md) | You have compared real results with the target in your PRD |
+| **6. Decide** | Improve it, change direction, or stop? | [Decision log](05_decision_making/decision-log-template.md) | The decision and the reason are written down |
+
+Don't move on until the "done when" is true. If a stage gives you a bad answer, go back. Stopping a weak idea at stage 2 is a good result.
+
 ---
 
-## 📁 Repository Structure
+## Quick start
 
+**1. Get the blueprint**
+
+```bash
+git clone https://github.com/majidraza1228/ai-products-os.git ~/ai-products-os
 ```
-ai-product-management-os/
-│
-├── CLAUDE.md                ← AI agent context file (Team OS style)
-├── 00_foundations/          ← Core concepts, principles, glossary, responsible AI
-├── 01_discovery/            ← User research, interview prompts, competitive analysis
-├── 02_strategy/             ← Vision canvas, OKRs, prioritization (RICE, ICE, Kano)
-│   └── prioritization-frameworks/
-├── 03_execution/            ← PRDs, sprint planning, launch checklist
-├── 04_data_and_feedback/    ← Metrics framework, retrospectives
-├── 05_decision_making/      ← Decision log, stakeholder alignment, weekly review
-├── 06_ai_prompts_library/   ← Ready-to-use prompts for Claude, ChatGPT, Gemini
-├── 07_ai_team/              ← AI agent role definitions — your virtual PM team
-├── 08_blueprint/            ← Portable PM layer to drop into any project
-└── examples/                ← Real-world adoption + filled blueprint examples
+
+**2. Copy the project folder into your product's repo**
+
+```bash
+cp -r ~/ai-products-os/08_blueprint/product-os ~/your-project/product-os
 ```
 
----
+**3. Fill in `product-os/PRODUCT-CONTEXT.md`.** This is the brief that you and your AI agents read first. Write `TBD` for anything you don't know yet.
 
-## ⚡ Quick Start
+**4. Find your stage in the table above and start there.** Use only the templates that the stage needs.
 
-**1. Fork this repo** — click the Fork button in the top right.
-
-**2. Start with the foundations:**
-- Read [`00_foundations/what-is-ai-product-os.md`](00_foundations/what-is-ai-product-os.md)
-- Review [`00_foundations/principles.md`](00_foundations/principles.md)
-
-**3. Set up your AI team:**
-- Define your AI agents → [`07_ai_team/ai-team-roster.md`](07_ai_team/ai-team-roster.md)
-- Configure agent context → [`CLAUDE.md`](CLAUDE.md)
-
-**4. Pick your current challenge and jump in:**
-- Doing user research? → [`01_discovery/`](01_discovery/)
-- Scoping competitors? → [`01_discovery/competitive-analysis.md`](01_discovery/competitive-analysis.md)
-- Setting OKRs? → [`02_strategy/okrs.md`](02_strategy/okrs.md)
-- Planning a sprint? → [`03_execution/sprint-planning.md`](03_execution/sprint-planning.md)
-- Writing a PRD? → [`03_execution/PRD-template.md`](03_execution/PRD-template.md)
-- Launching a feature? → [`03_execution/launch-checklist.md`](03_execution/launch-checklist.md)
-- Running your weekly review? → [`05_decision_making/weekly-review.md`](05_decision_making/weekly-review.md)
-- Need AI prompts? → [`06_ai_prompts_library/`](06_ai_prompts_library/)
-
-**5. Adapt to your product** — every template is designed to be copy-paste ready and customizable.
+For the full walkthrough, see the [developer guidelines](DEVELOPER-GUIDELINES.md). To have an AI agent do the setup, use the [setup prompts](06_ai_prompts_library/setup-agent.md).
 
 ---
 
-## 🏢 Who Uses This Approach?
+## Your AI team
 
-Companies operating with an AI Product OS don't just *use* AI — they **run through it**:
+You stay responsible for the result. These roles help you get there, and each has a ready-to-use prompt in the [AI team roster](07_ai_team/ai-team-roster.md).
 
-- **Spotify** — Processes 500B daily events for hyper-personalization; as of late 2025, AI handles feature development end-to-end
-- **Netflix** — AI-driven recommendations that self-improve; PMs define reward signals, not just features
-- **Amazon** — AI embedded in pricing, recommendations, and logistics simultaneously
-- **Duolingo** — AI-first content generation; PMs act as curators and quality evaluators
-- **Notion / Linear** — AI embedded into the core product workflow
-
-See detailed breakdowns in the [`examples/`](examples/) folder.
-
----
-
-## 🧩 Core Components of the AI Product OS
-
-### 1. Data Foundation
-Clean, structured, and accessible user behavior and feedback data. Without this, AI has nothing to learn from.
-
-### 2. AI Intelligence Layer
-ML models, LLMs, and recommendation systems that power predictions, automation, and personalization.
-
-### 3. Continuous Learning Loop
-AI learns from new data constantly. Products improve automatically or semi-automatically between release cycles.
-
-### 4. AI-Assisted Decision Making
-Product decisions backed by data patterns, not just intuition. AI suggests; humans judge.
-
-### 5. Human + AI Collaboration
-PMs, designers, and engineers work *with* AI. AI handles scale and speed. Humans handle strategy and ethics.
-
----
-
-## 🤖 Solo PM + AI Team Model
-
-This OS is designed for a **solo PM or founder** who runs a full product team through AI agents. Instead of hiring for each function, you define AI agents with clear roles, mandates, and prompts.
-
-| Agent Role | What It Does | Key Template |
+| Stage | AI roles that help | What stays with you |
 |---|---|---|
-| Research Lead | Synthesizes user data into insights | `01_discovery/user-research-template.md` |
-| Strategy Advisor | Challenges assumptions, pressure-tests bets | `02_strategy/okrs.md` |
-| Data Analyst | Analyzes metrics, evaluates experiments | `04_data_and_feedback/metrics-framework.md` |
-| PRD Writer | Drafts specs, user stories, acceptance criteria | `03_execution/PRD-template.md` |
-| Competitive Intel | Monitors competitors, surfaces opportunities | `01_discovery/competitive-analysis.md` |
-| Comms Writer | Drafts updates, announcements, stakeholder briefs | `05_decision_making/weekly-review.md` |
-| QA Thinker | Finds edge cases, stress-tests specs | `03_execution/launch-checklist.md` |
-
-See the full roster with activation prompts → [`07_ai_team/ai-team-roster.md`](07_ai_team/ai-team-roster.md)
+| Find | Research Lead, Competitive Intel Analyst | Talking to users, choosing the problem |
+| Test | Strategy Advisor | Watching people use the prototype, the go or stop call |
+| Build | PRD Writer, QA & Edge Case Thinker, and your AI coding tool | Scope, reviewing changes, accepting the result |
+| Launch | Comms & Stakeholder Writer | Approving the release |
+| Measure | Data Analyst | Judging what the numbers mean |
+| Decide | Strategy Advisor | The decision |
 
 ---
 
-## 🤝 Contributing
+## What's in the repo
 
-This is a community-built resource. PRs are welcome! Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting.
+```
+ai-products-os/
+├── 00_foundations/          Principles, glossary, responsible AI
+├── 01_discovery/            User research, interviews, competitors
+├── 02_strategy/             Vision, OKRs, prioritization (RICE, ICE, Kano)
+├── 03_execution/            PRD, sprint planning, launch checklist
+│   └── build/               Prototype, build with AI, test AI quality, go live
+├── 04_data_and_feedback/    Metrics and retrospectives
+├── 05_decision_making/      Decision log, stakeholder alignment, weekly review
+├── 06_ai_prompts_library/   Prompts for Claude, ChatGPT, Gemini, Copilot and Codex
+├── 07_ai_team/              AI role definitions and prompts
+├── 08_blueprint/            The folder you copy into your own project
+└── examples/                A filled-in project, plus company case studies
+```
 
-Ideas for contributions:
-- New templates or frameworks
-- Real-world adoption case studies
-- AI prompts that work well in practice
-- Translations
+**Useful when you need more depth:** [prioritization frameworks](02_strategy/prioritization-frameworks/), [OKRs](02_strategy/okrs.md), [sprint planning](03_execution/sprint-planning.md), [full launch checklist](03_execution/launch-checklist.md) and [weekly review](05_decision_making/weekly-review.md).
+
+**See it filled in:** the [data analysis platform example](examples/multiagent-dataanalysis/README-OVERLAY.md) shows a completed brief, PRD, metrics and sprint plan.
 
 ---
 
-## 📄 License
+## What this blueprint believes
 
-This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Evidence before code.** Talk to users before you build for them.
+- **Small and live beats big and planned.** Ship the smallest version that solves the problem.
+- **AI does the volume, you make the calls.** Check what AI produces before you rely on it.
+- **A launch is a question.** The answer is in what users do next.
 
-You're free to share and adapt this material for any purpose, even commercially, as long as you give appropriate credit.
+More in the [core principles](00_foundations/principles.md) and [responsible AI guide](00_foundations/responsible-ai.md).
 
 ---
 
-*Built for PMs who believe the future of product management is human + AI, not human vs. AI.*
+## Contributing
 
-*Inspired by [Hannah Stulberg's Team OS concept](https://github.com/in-the-weeds-hannah-stulberg/team-os-example-repo) — a shared knowledge base that makes your entire team context-rich and autonomous with AI.*
+Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## License
+
+This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You can share and adapt it, including commercially, if you give credit.
+
+---
+
+*Inspired by [Hannah Stulberg's Team OS concept](https://github.com/in-the-weeds-hannah-stulberg/team-os-example-repo), a shared knowledge base that gives a team and its AI tools the same context.*

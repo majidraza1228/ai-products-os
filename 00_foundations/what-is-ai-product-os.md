@@ -75,5 +75,6 @@ The PM, designer, and engineer work *with* AI agents and tools. AI handles speed
 ## Next Steps
 
 - Read [`principles.md`](principles.md) for the core operating principles
+- Follow the [builder path](../README.md#the-builder-path) from problem to results
 - Explore [`../01_discovery/`](../01_discovery/) to apply this to user research
 - See [`../examples/`](../examples/) for how Spotify, Netflix, and Amazon have built their AI Product OS

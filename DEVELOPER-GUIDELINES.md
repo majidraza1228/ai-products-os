@@ -185,7 +185,7 @@ Pick **one** based on your project phase:
 |---|---|
 | 🔍 Discovery | Fill in `product-os/strategy/competitive-analysis.md` |
 | 🎯 Strategy | Fill in `product-os/strategy/okrs.md` |
-| 🛠️ Build | Copy `product-os/prd/TEMPLATE.md` → `product-os/prd/your-first-feature.md` and fill it in |
+| 🛠️ Build | Copy `product-os/prd/TEMPLATE.md` → `product-os/prd/your-first-feature.md` and fill it in, then follow the hub's [build guide](03_execution/build/README.md) |
 | 🚀 Launch | Fill in `product-os/launches/checklist.md` |
 | 📈 Growth | Fill in `product-os/metrics/dashboard.md` for this week |
 
@@ -355,6 +355,7 @@ cp -rn ~/ai-products-os/08_blueprint/product-os/* /path/to/your-project/product-
 
 | Need | Go to |
 |---|---|
+| How to prototype, build, test and go live | `03_execution/build/` |
 | Template source | `08_blueprint/product-os/` |
 | Filled-in example of the whole thing | `examples/multiagent-dataanalysis/` |
 | AI prompts for each role | `06_ai_prompts_library/` and `07_ai_team/ai-team-roster.md` |

@@ -126,7 +126,7 @@ Draft a PRD using our PRD-template.md format. Include:
 Write for engineers who need to build this. Be specific, not vague.
 ```
 
-**Handoff →** PRD feeds into engineering (or Copilot for implementation scaffolding).
+**Handoff →** PRD feeds into the build. Follow [`../03_execution/build/build-with-ai.md`](../03_execution/build/build-with-ai.md) with your AI coding tool.
 
 ---
 
