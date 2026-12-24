@@ -1,6 +1,6 @@
 # AI Product OS — Central Hub
 
-> This is the single source of truth for all PM templates, frameworks, and AI agent definitions.
+> This is the single source of truth for all product builder templates, frameworks, and AI agent definitions.
 > Individual projects do NOT copy these templates — they reference this hub directly.
 
 ## Architecture (Option 4 — Clean Hub Model)
@@ -12,6 +12,7 @@
 ├── 01_discovery/          → User research, interview, competitive analysis templates
 ├── 02_strategy/           → Vision canvas, OKRs, prioritization (RICE, ICE, Kano)
 ├── 03_execution/          → PRD template, sprint planning, launch checklist
+│   └── build/             → Prototype, build with AI, test AI quality, go live
 ├── 04_data_and_feedback/  → Metrics framework, retrospective template
 ├── 05_decision_making/    → Decision log, stakeholder alignment, weekly review
 ├── 06_ai_prompts_library/ → Ready-to-use prompts for Claude, ChatGPT, Gemini
@@ -59,9 +60,10 @@ When activated inside `ai-products-os/` directly:
 1. **This is the blueprint repo** — do not fill in templates here. Templates stay blank/generic.
 2. **Know your role** — check `07_ai_team/ai-team-roster.md` for role definitions.
 3. **Follow the metrics hierarchy** — North Star → Input → Output → Guardrail (`04_data_and_feedback/metrics-framework.md`).
-4. **Use consistent terminology** — reference `00_foundations/glossary.md`.
-5. **Respect AI guardrails** — review `00_foundations/responsible-ai.md` before AI/ML recommendations.
-6. **Hand off cleanly** — your output is another agent's input. Be structured and complete.
+4. **Follow the builder path** — Find → Test → Build → Launch → Measure → Decide (`README.md`). Use `03_execution/build/` for prototyping, building, testing AI quality and going live.
+5. **Use consistent terminology** — reference `00_foundations/glossary.md`.
+6. **Respect AI guardrails** — review `00_foundations/responsible-ai.md` before AI/ML recommendations.
+7. **Hand off cleanly** — your output is another agent's input. Be structured and complete.
 
 ## Setting Up a New Project
 

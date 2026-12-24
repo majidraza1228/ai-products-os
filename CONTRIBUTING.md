@@ -1,12 +1,12 @@
-# Contributing to AI Product Management OS
+# Contributing to AI Product OS
 
-Thank you for helping make this resource better for PMs everywhere! 🙌
+Thank you for helping make this resource better for product builders everywhere! 🙌
 
 ## Ways to Contribute
 
-- **New templates** — Add frameworks or templates you use in your own PM work
+- **New templates** — Add frameworks or templates you use in your own product work
 - **Case studies** — Document how a real company applies AI Product OS principles
-- **AI prompts** — Share prompts that work well for PM tasks in ChatGPT, Claude, or Gemini
+- **AI prompts** — Share prompts that work well for product tasks in ChatGPT, Claude, or Gemini
 - **Improvements** — Fix typos, clarify explanations, add examples to existing files
 - **Translations** — Help make this accessible in other languages
 
@@ -20,7 +20,7 @@ Thank you for helping make this resource better for PMs everywhere! 🙌
 
 ## Content Guidelines
 
-- Write for Product Managers — assume familiarity with PM concepts but not deep technical expertise
+- Write for product builders — people who own a product from problem to results. Explain product and technical terms the first time you use them
 - Keep templates copy-paste ready — they should work with minimal editing
 - Include AI prompts wherever possible — the goal is to make AI actionable
 - Cite sources when referencing research, stats, or company examples
