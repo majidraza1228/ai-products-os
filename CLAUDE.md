@@ -17,7 +17,7 @@
 ├── 05_decision_making/    → Decision log, stakeholder alignment, weekly review
 ├── 06_ai_prompts_library/ → Ready-to-use prompts for Claude, ChatGPT, Gemini
 ├── 07_ai_team/            → AI agent role definitions — the virtual team roster
-├── 08_blueprint/          → Portable product-os/ drop-in layer for project repos
+├── 08_blueprint/          → Starter kit: five-page product-os/ for project repos, plus optional extras/
 └── examples/              → Real-world case studies (Spotify, Netflix, Amazon)
 
 ~/your-project/            ← Individual project repo — only filled-in PM files live here
@@ -25,12 +25,10 @@
 ├── product-os/            ← Copied ONCE from 08_blueprint/product-os/, then filled in
 │   ├── PRODUCT-CONTEXT.md ← Master brief for this project (agents read this first)
 │   ├── prd/               ← Filled-in PRDs for this project's features
-│   ├── strategy/          ← Filled-in OKRs, vision, competitive analysis
-│   ├── sprints/           ← Active and past sprint plans
-│   ├── launches/          ← Launch checklists
-│   ├── metrics/           ← Dashboard and framework snapshots
+│   ├── launches/          ← Launch checklist
+│   ├── metrics/           ← Metrics dashboard
 │   ├── decisions/         ← Decision log for this project
-│   └── retros/            ← Retrospectives per cycle
+│   └── (optional extras)  ← strategy/, sprints/, retros/, ai-team.md from 08_blueprint/extras/
 └── CLAUDE.md              ← Project CLAUDE.md references product-os/ + this hub
 ```
 
@@ -44,9 +42,8 @@ This project uses AI Product OS. Templates live at `~/ai-products-os/`.
 Filled-in product files live in `product-os/` in this repo.
 
 - Product brief:     product-os/PRODUCT-CONTEXT.md   ← read this first
-- AI team roles:     product-os/ai-team.md
 - Active PRD:        product-os/prd/
-- Current sprint:    product-os/sprints/current.md
+- Launch:            product-os/launches/checklist.md
 - Metrics:           product-os/metrics/dashboard.md
 - Decisions:         product-os/decisions/log.md
 

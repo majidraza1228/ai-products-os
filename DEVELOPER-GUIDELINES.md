@@ -1,6 +1,6 @@
 # Developer Guidelines — Using AI Product OS on a New Project
 
-> **TL;DR for developers:** This repo (`ai-products-os`) is a **template source**. You don't work inside it. You **copy one folder from it** (`08_blueprint/product-os/`) into your new project, fill in 1 file, and point your AI agents at it. That's it.
+> **TL;DR for developers:** This repo (`ai-products-os`) is a **template source**. You don't work inside it. You **copy one folder of five short pages** (`08_blueprint/product-os/`) into your new project, fill in 1 file, and point your AI agents at it. That's it.
 
 ---
 
@@ -78,7 +78,7 @@ See [Syncing Template Updates](#syncing-template-updates) at the bottom.
 
 ## Quickstart: New Project
 
-**Time budget: 30–45 minutes total.** Don't skip steps. Each one matters.
+**Time budget: about 30 minutes total.**
 
 ### Step 1 — Copy the blueprint (1 min)
 
@@ -100,26 +100,22 @@ your-project/
 ├── AGENTS.md               (if you use it)
 ├── product-os/             ← NEW — just copied
 │   ├── PRODUCT-CONTEXT.md
-│   ├── ai-team.md
-│   ├── prd/
-│   ├── strategy/
-│   ├── sprints/
-│   ├── launches/
-│   ├── metrics/
-│   ├── decisions/
-│   └── retros/
+│   ├── prd/TEMPLATE.md
+│   ├── launches/checklist.md
+│   ├── metrics/dashboard.md
+│   └── decisions/log.md
 └── (your code)
 ```
 
-### Step 2 — Fill in PRODUCT-CONTEXT.md (15–20 min)
+### Step 2 — Fill in PRODUCT-CONTEXT.md (10–15 min)
 
 This is the **one file that matters most**. Everything else is optional at the start. Open it and answer these questions — just prose, no jargon:
 
 1. **What is this product?** One sentence.
 2. **Who is it for?** Target user in specific terms.
 3. **What problem does it solve?** The pain it removes.
-4. **What phase are you in?** Discovery / Strategy / Build / Launch / Growth
-5. **What does success look like?** One North Star metric + 2–3 input metrics.
+4. **What stage are you in?** Find / Test / Build / Launch / Measure / Decide
+5. **What does success look like?** One North Star metric.
 6. **What's the tech stack?** So AI agents know what tools to use.
 7. **Who is on the team?** Which roles are human, which are AI agents.
 8. **What trade-offs are you accepting?** (e.g., "speed over polish", "quality over quantity")
@@ -145,16 +141,14 @@ This project uses AI Product OS for product management.
 All product management context lives in `product-os/`.
 
 **Read these before making product decisions:**
-- `product-os/PRODUCT-CONTEXT.md` — what this product is, who it's for, current phase
-- `product-os/sprints/current.md` — what we're working on right now
+- `product-os/PRODUCT-CONTEXT.md` — what this product is, who it's for, current stage and goal
 - `product-os/prd/` — feature specifications
-- `product-os/strategy/okrs.md` — current quarter's objectives
+- `product-os/launches/checklist.md` — what must be true before launch
 - `product-os/metrics/dashboard.md` — how we measure success
 - `product-os/decisions/log.md` — past decisions and why
-- `product-os/ai-team.md` — AI agent roles for PM work
 
 **When you (the AI agent) are working on this project:**
-1. Check `product-os/sprints/current.md` for the active sprint goal
+1. Check `product-os/PRODUCT-CONTEXT.md` for the current goal
 2. Reference `product-os/prd/` for feature specs
 3. Tie your work back to metrics in `product-os/metrics/`
 4. Log non-trivial decisions to `product-os/decisions/log.md`
@@ -168,7 +162,7 @@ If you have AGENTS.md (like `multiagent-dataanalysis` does), add product awarene
 ## Product-Aware Agent Routing
 
 Before spawning any agent:
-1. Read `product-os/sprints/current.md` for the sprint goal
+1. Read `product-os/PRODUCT-CONTEXT.md` for the current goal
 2. Read the relevant PRD in `product-os/prd/` for the feature being built
 3. Pass that context into the agent's system prompt
 
@@ -179,15 +173,16 @@ After agent completion:
 
 ### Step 5 — Do your first product activity (10–15 min)
 
-Pick **one** based on your project phase:
+Pick **one** based on your stage in the [builder path](README.md#the-builder-path):
 
 | If you're here... | Do this first |
 |---|---|
-| 🔍 Discovery | Fill in `product-os/strategy/competitive-analysis.md` |
-| 🎯 Strategy | Fill in `product-os/strategy/okrs.md` |
+| 🔍 Find | Talk to users with the hub's [research template](01_discovery/user-research-template.md), then update the evidence in `product-os/PRODUCT-CONTEXT.md` |
+| 🧪 Test | Follow the hub's [prototype guide](03_execution/build/prototype.md) and record the result in `product-os/decisions/log.md` |
 | 🛠️ Build | Copy `product-os/prd/TEMPLATE.md` → `product-os/prd/your-first-feature.md` and fill it in, then follow the hub's [build guide](03_execution/build/README.md) |
 | 🚀 Launch | Fill in `product-os/launches/checklist.md` |
-| 📈 Growth | Fill in `product-os/metrics/dashboard.md` for this week |
+| 📈 Measure | Fill in `product-os/metrics/dashboard.md` for this week |
+| 🧭 Decide | Add an entry to `product-os/decisions/log.md` |
 
 **Done.** You now have a working PM layer. Commit and push.
 
@@ -206,13 +201,14 @@ Once set up, here's how developers interact with the PM layer day-to-day:
 | When | File | Who updates it |
 |---|---|---|
 | Starting a feature | `product-os/prd/feature-name.md` | You + AI (PRD Writer agent) |
-| Every Monday morning | `product-os/sprints/current.md` | You |
-| When a metric moves | `product-os/metrics/dashboard.md` | You + AI (Data Analyst agent) |
+| When your goal or stage changes | `product-os/PRODUCT-CONTEXT.md` | You |
+| Before a launch | `product-os/launches/checklist.md` | You |
+| Every week after launch | `product-os/metrics/dashboard.md` | You + AI (Data Analyst agent) |
 | After any tough decision | `product-os/decisions/log.md` | You |
-| End of sprint (every 2 weeks) | `product-os/retros/cycle-XX.md` | You + AI (Strategy Advisor) |
-| Every quarter | `product-os/strategy/okrs.md` | You (with AI help) |
 
-You don't fill all of these out manually. You **ask the right AI agent** (see `product-os/ai-team.md`) to draft them, then you review and approve.
+Sprint plans, OKRs and retros are [optional extras](08_blueprint/README.md#optional-extras). Add them when you need them.
+
+You don't fill all of these out manually. You **ask the right AI agent** (see the hub's [AI team roster](07_ai_team/ai-team-roster.md)) to draft them, then you review and approve.
 
 ---
 
@@ -222,12 +218,12 @@ Once `product-os/` is in place, your AI prompts become much more powerful becaus
 
 **Starting a new feature:**
 ```
-Read product-os/PRODUCT-CONTEXT.md and product-os/sprints/current.md.
+Read product-os/PRODUCT-CONTEXT.md.
 I want to build [feature idea]. 
 Draft a PRD using product-os/prd/TEMPLATE.md and save it to product-os/prd/[feature-name].md.
 ```
 
-**Planning a sprint:**
+**Planning a sprint** (needs the `strategy/` and `sprints/` extras):
 ```
 Read product-os/strategy/okrs.md and product-os/sprints/current.md.
 The last sprint we finished was [summary]. 
@@ -236,12 +232,12 @@ Propose the next 2-week sprint plan using product-os/sprints/TEMPLATE.md.
 
 **Reviewing metrics:**
 ```
-Read product-os/metrics/framework.md and product-os/metrics/dashboard.md.
+Read product-os/PRODUCT-CONTEXT.md and product-os/metrics/dashboard.md.
 Here's this week's data: [paste numbers]. 
 Update the dashboard, flag anomalies, and recommend what to focus on.
 ```
 
-**End-of-sprint retro:**
+**End-of-sprint retro** (needs the `sprints/` and `retros/` extras):
 ```
 Read product-os/sprints/current.md and product-os/retros/TEMPLATE.md.
 The sprint ended. Here's what shipped: [summary]. 
@@ -270,13 +266,10 @@ Every project with AI Product OS has two context layers feeding every AI agent:
 │  PRODUCT LAYER (what to build & why)        │
 │  └── product-os/                            │
 │      ├── PRODUCT-CONTEXT.md                 │
-│      ├── ai-team.md                         │
 │      ├── prd/                               │
-│      ├── strategy/                          │
-│      ├── sprints/                           │
+│      ├── launches/                          │
 │      ├── metrics/                           │
-│      ├── decisions/                         │
-│      └── retros/                            │
+│      └── decisions/                         │
 │                                             │
 │  CODE (actual implementation)               │
 │  ├── app/, src/, lib/                       │
@@ -296,26 +289,24 @@ Before you call a project "fully adopted", verify:
 ```
 [ ] product-os/ folder exists at project root
 [ ] PRODUCT-CONTEXT.md is filled in (no [FILL IN] placeholders left)
-[ ] At least one AI agent role defined in product-os/ai-team.md
 [ ] CLAUDE.md references product-os/ in a "Product Context" section
 [ ] At least one PRD exists in product-os/prd/
-[ ] Current sprint is documented in product-os/sprints/current.md
-[ ] Metrics framework has a named North Star metric
+[ ] PRODUCT-CONTEXT.md names a North Star metric
 [ ] Decision log has at least one entry explaining a trade-off
 ```
 
-Minimum acceptable state = first 4 boxes checked within Day 1.
-Full state = all 8 boxes checked by end of first sprint.
+Minimum acceptable state = first 3 boxes checked within Day 1.
+Full state = all 6 boxes checked before launch.
 
 ---
 
 ## Common Questions
 
 **Q: Do I need to use all the templates?**
-No. Start with `PRODUCT-CONTEXT.md` + the one relevant to your current phase. Add the rest as you need them.
+No. Start with `PRODUCT-CONTEXT.md` + the one relevant to your current stage. Add the rest as you need them.
 
 **Q: What if my project isn't agentic? Should I still use this?**
-Yes, but you'll use less. The PRD template, OKRs, metrics framework, and decision log work for any project. The AI-agent-specific parts (like `ai-team.md`) are only relevant if you use AI agents in your workflow.
+Yes, but you'll use less. The five core pages work for any project. The AI-agent-specific extras (like `ai-team.md`) are only relevant if you use AI agents in your workflow.
 
 **Q: Where do I commit this? In my project repo or somewhere else?**
 In your project repo. `product-os/` is project-specific and version-controlled alongside your code. The `ai-products-os` repo is just the template source.
@@ -324,7 +315,7 @@ In your project repo. `product-os/` is project-specific and version-controlled a
 Yes. The `product-os/` layer is plain markdown. It works with ChatGPT, Copilot, Cursor, Codex, Gemini — any AI tool that reads files. The prompts in `06_ai_prompts_library/` cover multiple tools.
 
 **Q: How do I know if I'm "doing it right"?**
-When you open a new AI session and don't have to re-explain what your product is, who it's for, what matters, and what phase you're in — you're doing it right. The agent just reads `product-os/` and knows.
+When you open a new AI session and don't have to re-explain what your product is, who it's for, what matters, and what stage you're in — you're doing it right. The agent just reads `product-os/` and knows.
 
 **Q: What happens if I skip the PM layer?**
 AI agents will make locally-correct decisions that are globally wrong. They'll build features that don't serve users, make trade-offs without knowing your priorities, and produce output that needs heavy rework. You'll spend more time fixing AI output than you save using AI.
@@ -340,14 +331,14 @@ When you improve a template in the hub (`ai-products-os/08_blueprint/product-os/
 diff -r ~/ai-products-os/08_blueprint/product-os/ /path/to/your-project/product-os/
 
 # Pull a specific updated template
-cp ~/ai-products-os/08_blueprint/product-os/sprints/TEMPLATE.md \
-   /path/to/your-project/product-os/sprints/TEMPLATE.md
+cp ~/ai-products-os/08_blueprint/product-os/prd/TEMPLATE.md \
+   /path/to/your-project/product-os/prd/TEMPLATE.md
 
-# Or pull all templates (careful — this overwrites, doesn't merge)
+# Or add any missing files (-n keeps your existing files unchanged)
 cp -rn ~/ai-products-os/08_blueprint/product-os/* /path/to/your-project/product-os/
 ```
 
-**Important:** Only sync `TEMPLATE.md` files and framework docs. Never overwrite project-specific files like `PRODUCT-CONTEXT.md`, `sprints/current.md`, filled PRDs, or the decision log — those contain your project's real data.
+**Important:** Only sync `TEMPLATE.md` files and framework docs. Never overwrite project-specific files like `PRODUCT-CONTEXT.md`, `launches/checklist.md`, `metrics/dashboard.md`, filled PRDs, or the decision log — those contain your project's real data.
 
 ---
 
@@ -357,6 +348,7 @@ cp -rn ~/ai-products-os/08_blueprint/product-os/* /path/to/your-project/product-
 |---|---|
 | How to prototype, build, test and go live | `03_execution/build/` |
 | Template source | `08_blueprint/product-os/` |
+| Sprint plans, OKRs, retros and other optional templates | `08_blueprint/extras/` |
 | Filled-in example of the whole thing | `examples/multiagent-dataanalysis/` |
 | AI prompts for each role | `06_ai_prompts_library/` and `07_ai_team/ai-team-roster.md` |
 | Philosophy & principles | `00_foundations/principles.md` |
